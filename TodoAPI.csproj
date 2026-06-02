@@ -19,7 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="AppDataContext\" />
     <Folder Include="Contracts\" />
     <Folder Include="Controllers\" />
     <Folder Include="Interface\" />
