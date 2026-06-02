@@ -11,4 +11,15 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="AppDataContext\" />
+    <Folder Include="Contracts\" />
+    <Folder Include="Controllers\" />
+    <Folder Include="Interface\" />
+    <Folder Include="MappingProfiles\" />
+    <Folder Include="Middleware\" />
+    <Folder Include="Models\" />
+    <Folder Include="Services\" />
+  </ItemGroup>
+
 </Project>
