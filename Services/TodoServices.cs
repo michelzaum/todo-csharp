@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using TodoAPI.AppDataContext;
 using TodoAPI.Contracts;
 using TodoAPI.Interface;
@@ -8,9 +9,11 @@ namespace TodoAPI.Services;
 
 public class TodoServices(TodoDbContext context, ILogger<TodoServices> logger, IMapper mapper) : ITodoServices
 {
-  public Task<IEnumerable<Todo>> GetAllAsync()
+  public async Task<IEnumerable<Todo>> GetAllAsync()
   {
-    throw new NotImplementedException();
+    var todos = await context.Todos.ToListAsync();
+
+    return todos ?? throw new Exception("No Todo items found");
   }
 
   public Task<Todo> GetByIdAsync(Guid id)
