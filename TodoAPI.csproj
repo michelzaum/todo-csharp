@@ -21,7 +21,6 @@
   <ItemGroup>
     <Folder Include="Controllers\" />
     <Folder Include="Interface\" />
-    <Folder Include="MappingProfiles\" />
     <Folder Include="Middleware\" />
     <Folder Include="Services\" />
   </ItemGroup>
