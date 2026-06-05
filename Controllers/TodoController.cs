@@ -34,7 +34,7 @@ public class TodoController(ITodoServices todoServices) : ControllerBase
     {
       var todos = await todoServices.GetAllAsync();
 
-      if (todos == null || todos.Any())
+      if (todos == null)
       {
         return Ok(new { message = "No Todo items found" });
       }

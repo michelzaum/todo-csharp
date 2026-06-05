@@ -13,12 +13,24 @@ public class TodoServices(TodoDbContext context, ILogger<TodoServices> logger, I
   {
     var todos = await context.Todos.ToListAsync();
 
-    return todos ?? throw new Exception("No Todo items found");
+    if (todos == null)
+    {
+      throw new Exception("No Todo items found");
+    }
+
+    return todos;
   }
 
-  public Task<Todo> GetByIdAsync(Guid id)
+  public async Task<Todo> GetByIdAsync(Guid id)
   {
-    throw new NotImplementedException();
+    var todo = await context.Todos.FindAsync(id);
+
+    if (todo == null)
+    {
+      throw new KeyNotFoundException($"No todo item with id {id} found");
+    }
+
+    return todo;
   }
 
   public async Task CreateTodoAsync(CreateTodoRequest request)
