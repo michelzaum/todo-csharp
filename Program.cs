@@ -1,6 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 using TodoAPI.AppDataContext;
+using TodoAPI.Interface;
 using TodoAPI.Middleware;
-using TodoAPI.Models;
+using TodoAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,14 +12,19 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddDbContext<TodoDbContext>(options =>
+  options.UseSqlServer(
+    builder.Configuration.GetConnectionString("DefaultConnection")
+  )
+);
+
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddLogging();
 
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
-builder.Services.Configure<DbSettings>(builder.Configuration.GetSection("DbSettings"));
-builder.Services.AddSingleton<TodoDbContext>();
+builder.Services.AddScoped<ITodoServices, TodoServices>();
 
 var app = builder.Build();
 
@@ -34,9 +41,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-app.UseHttpsRedirection();
-
+app.UseExceptionHandler();
 app.UseAuthorization();
 
 app.MapControllers();
