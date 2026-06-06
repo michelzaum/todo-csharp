@@ -67,7 +67,7 @@ public class TodoController(ITodoServices todoServices) : ControllerBase
     }
   }
 
-  [HttpPut("{id:guid")]
+  [HttpPut("{id:guid}")]
   public async Task<IActionResult> UpdateTodoAsync(Guid id, UpdateTodoRequest request)
   {
     if (!ModelState.IsValid)
