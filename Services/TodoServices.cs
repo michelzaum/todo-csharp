@@ -71,8 +71,18 @@ public class TodoServices(TodoDbContext context, ILogger<TodoServices> logger, I
       );
   }
 
-  public Task DeleteTodoAsync(Guid id)
+  public async Task DeleteTodoAsync(Guid id)
   {
-    throw new NotImplementedException();
+    var todo = await context.Todos.FindAsync(id);
+
+    if (todo != null)
+    {
+      context.Todos.Remove(todo);
+      await context.SaveChangesAsync();
+    }
+    else
+    {
+      throw new Exception($"No item found with id {id}");
+    }
   }
 }
