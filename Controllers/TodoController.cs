@@ -91,4 +91,18 @@ public class TodoController(ITodoServices todoServices) : ControllerBase
       return StatusCode(500, new { message = $"An error occurred while updating blog post with id {id}", error = ex.Message });
     }
   }
+
+  [HttpDelete("{id:guid}")]
+  public async Task<IActionResult> DeleteTodoAsync(Guid id)
+  {
+    try
+    {
+      await todoServices.DeleteTodoAsync(id);
+      return Ok(new { message = $"Todo item with id {id} successfully deleted" });
+    }
+    catch (Exception ex)
+    {
+      return StatusCode(500, new { message = $"An error occurred while deleting Todo item with id {id}", error = ex.Message });
+    }
+  }
 }
