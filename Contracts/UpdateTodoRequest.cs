@@ -12,7 +12,7 @@ public class UpdateTodoRequest
   
   public bool? IsComplete { get; set; } = false;
 
-  public DateTime? DueDat { get; set; }
+  public DateTime? DueDate { get; set; }
   
   [Range(1, 5)]
   public int? Priority { get; set; }

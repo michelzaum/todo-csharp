@@ -50,9 +50,25 @@ public class TodoServices(TodoDbContext context, ILogger<TodoServices> logger, I
     }
   }
 
-  public Task UpdateTodoAsync(Guid id, UpdateTodoRequest request)
+  public async Task UpdateTodoAsync(Guid id, UpdateTodoRequest request)
   {
-    throw new NotImplementedException();
+    var todo = await context.Todos.FindAsync(id);
+
+    if (todo == null)
+    {
+      throw new Exception($"Todo item with id {id} not found.");
+    }
+    
+    await context.Todos
+      .Where(todo => todo.Id == id)
+      .ExecuteUpdateAsync(setters => setters
+        .SetProperty(p => p.Title, request.Title)
+        .SetProperty(p => p.Description, request.Description)
+        .SetProperty(p => p.Priority, request.Priority)
+        .SetProperty(p => p.IsComplete, request.IsComplete)
+        .SetProperty(p => p.DueDate, request.DueDate)
+        .SetProperty(p => p.UpdatedAt, DateTime.Now)
+      );
   }
 
   public Task DeleteTodoAsync(Guid id)
